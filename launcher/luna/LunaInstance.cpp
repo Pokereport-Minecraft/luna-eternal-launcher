@@ -23,6 +23,7 @@
 #include <memory>
 
 #include "InstanceList.h"
+#include "settings/SettingsObject.h"
 #include "minecraft/VanillaInstanceCreationTask.h"
 
 namespace Luna {
@@ -82,6 +83,29 @@ InstanceTask* makeCreationTask(const Manifest& manifest)
     return task;
 }
 
+bool isManagedInstanceName(const QString& name)
+{
+    return name == instanceName() || instanceNamesAntiguos().contains(name);
+}
+
+bool followGlobalMemory(const QString& name, SettingsObject* settings)
+{
+    if (!settings || !isManagedInstanceName(name) || !settings->get("OverrideMemory").toBool())
+        return false;
+    SettingsObject::Lock saveOnce(settings);
+    settings->set("OverrideMemory", false);
+    settings->reset("MinMemAlloc");
+    settings->reset("MaxMemAlloc");
+    qInfo() << "Managed instance now uses global RAM settings";
+    return true;
+}
+
+QStringList memoryArguments(int minimumMiB, int maximumMiB)
+{
+    return { QStringLiteral("-Xms%1m").arg(qMin(minimumMiB, maximumMiB)),
+             QStringLiteral("-Xmx%1m").arg(qMax(minimumMiB, maximumMiB)) };
+}
+
 BaseInstance* findInstance(InstanceList* list)
 {
     if (!list)
@@ -90,8 +114,10 @@ BaseInstance* findInstance(InstanceList* list)
     // Primero por el nombre de ahora, que es el caso normal.
     for (int i = 0; i < list->count(); ++i) {
         auto* inst = list->at(i);
-        if (inst && inst->name() == instanceName())
+        if (inst && inst->name() == instanceName()) {
+            followGlobalMemory(inst->name(), inst->settings());
             return inst;
+        }
     }
 
     // ⚠⚠ Y SOLO SI NO APARECE, por los nombres viejos -- y se RENOMBRA.
@@ -109,6 +135,7 @@ BaseInstance* findInstance(InstanceList* list)
         if (inst && antiguos.contains(inst->name())) {
             qInfo() << "Instancia" << inst->name() << "renombrada a" << instanceName();
             inst->setName(instanceName());
+            followGlobalMemory(inst->name(), inst->settings());
             return inst;
         }
     }

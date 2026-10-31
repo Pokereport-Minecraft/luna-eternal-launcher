@@ -1,3 +1,4 @@
+#include "luna/LunaInstance.h"
 // SPDX-License-Identifier: GPL-3.0-only
 /*
  *  Prism Launcher - Minecraft Launcher
@@ -632,13 +633,7 @@ QStringList MinecraftInstance::javaArguments(AuthSessionPtr session)
 
     int min = settings()->get("MinMemAlloc").toInt();
     int max = settings()->get("MaxMemAlloc").toInt();
-    if (min < max) {
-        args << QString("-Xms%1m").arg(min);
-        args << QString("-Xmx%1m").arg(max);
-    } else {
-        args << QString("-Xms%1m").arg(max);
-        args << QString("-Xmx%1m").arg(min);
-    }
+    args.append(Luna::memoryArguments(min, max));
 
     // No PermGen in newer java.
     JavaVersion javaVersion = getJavaVersion();

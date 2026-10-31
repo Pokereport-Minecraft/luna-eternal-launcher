@@ -1,3 +1,4 @@
+#include "luna/LunaInstance.h"
 // SPDX-License-Identifier: GPL-3.0-only
 /*
  *  Prism Launcher - Minecraft Launcher
@@ -141,6 +142,13 @@ void JavaSettingsWidget::loadSettings()
 
     // Memory
     m_ui->memoryGroupBox->setChecked(m_instance == nullptr || settings->get("OverrideMemory").toBool());
+    if (m_instance && Luna::isManagedInstanceName(m_instance->name())) {
+        Luna::followGlobalMemory(m_instance->name(), settings);
+        m_ui->memoryGroupBox->setCheckable(false);
+        m_ui->memoryGroupBox->setEnabled(false);
+        m_ui->memoryGroupBox->setTitle(tr("Memoria: se configura en Ajustes generales"));
+    }
+    m_ui->maxMemSpinBox->setToolTip(tr("Memoria maxima de Java. 8 GiB = 8192 MiB. La memoria inicial y el uso real pueden ser menores."));
     int min = settings->get("MinMemAlloc").toInt();
     int max = settings->get("MaxMemAlloc").toInt();
     if (min < max) {
@@ -190,7 +198,7 @@ void JavaSettingsWidget::saveSettings()
     }
 
     // Memory
-    bool memory = m_instance == nullptr || m_ui->memoryGroupBox->isChecked();
+    bool memory = m_instance == nullptr || (!Luna::isManagedInstanceName(m_instance->name()) && m_ui->memoryGroupBox->isChecked());
 
     if (m_instance != nullptr)
         settings->set("OverrideMemory", memory);

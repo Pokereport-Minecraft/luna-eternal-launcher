@@ -1,3 +1,4 @@
+#include "luna/LunaInstance.h"
 // SPDX-FileCopyrightText: 2022 Sefa Eyeoglu <contact@scrumplex.net>
 //
 // SPDX-License-Identifier: GPL-3.0-only AND Apache-2.0
@@ -1709,6 +1710,7 @@ bool Application::launch(BaseInstance* instance,
                 return false;
             }
         }
+        Luna::followGlobalMemory(instance->name(), instance->settings());
         auto& controller = extras.controller;
         controller.reset(new LaunchController());
         controller->setInstance(instance);

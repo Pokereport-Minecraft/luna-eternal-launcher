@@ -5,6 +5,9 @@
  */
 
 #include <QTest>
+#include <QTemporaryDir>
+#include <QFile>
+#include <settings/INISettingsObject.h>
 
 #include <luna/LunaInstance.h>
 #include <luna/LunaManifest.h>
@@ -138,6 +141,55 @@ class LunaInstanceTest : public QObject {
         for (const auto& n : antiguos) {
             QVERIFY(!n.isEmpty());
         }
+    }
+
+    void test_memorySelectionReplacesStaleInstanceOverrideAndPersists()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        INISettingsObject global(dir.filePath("global.cfg"));
+        global.registerSetting("MinMemAlloc",512);
+        global.registerSetting("MaxMemAlloc",8192);
+        const QString path=dir.filePath("instance.cfg");
+        { QFile file(path); QVERIFY(file.open(QIODevice::WriteOnly)); file.write("[General]\nConfigVersion=1.3\nOverrideMemory=true\nMaxMemAlloc=4096\nMinMemAlloc=512\nname=PokeReport Network\n[UI]\nMaxMemAlloc=8192\n"); }
+        auto load=[&](INISettingsObject& settings){
+            auto gate=settings.registerSetting("OverrideMemory",false);
+            settings.registerOverride(global.getSetting("MinMemAlloc"),gate);
+            settings.registerOverride(global.getSetting("MaxMemAlloc"),gate);
+        };
+        {
+            INISettingsObject instance(path);load(instance);
+            QCOMPARE(instance.get("MaxMemAlloc").toInt(),4096);
+            QVERIFY(Luna::followGlobalMemory(Luna::instanceName(),&instance));
+            QCOMPARE(instance.get("MaxMemAlloc").toInt(),8192);
+            const auto args=Luna::memoryArguments(instance.get("MinMemAlloc").toInt(),instance.get("MaxMemAlloc").toInt());
+            QCOMPARE(args,QStringList({"-Xms512m","-Xmx8192m"}));
+            QVERIFY(!Luna::followGlobalMemory(Luna::instanceName(),&instance));
+            global.set("MaxMemAlloc",6144);
+            QCOMPARE(instance.get("MaxMemAlloc").toInt(),6144);
+        }
+        INISettingsObject reloaded(path);load(reloaded);
+        QVERIFY(!reloaded.get("OverrideMemory").toBool());
+        QCOMPARE(reloaded.get("MaxMemAlloc").toInt(),6144);
+    }
+
+    void test_unmanagedInstanceKeepsItsOwnMemory()
+    {
+        QTemporaryDir dir;
+        INISettingsObject instance(dir.filePath("other.cfg"));
+        instance.registerSetting("OverrideMemory",true);
+        instance.registerSetting("MaxMemAlloc",4096);
+        QVERIFY(!Luna::followGlobalMemory("Another pack",&instance));
+        QVERIFY(instance.get("OverrideMemory").toBool());
+        QCOMPARE(instance.get("MaxMemAlloc").toInt(),4096);
+        QVERIFY(Luna::isManagedInstanceName("Luna Eternal"));
+        QVERIFY(!Luna::followGlobalMemory(Luna::instanceName(),nullptr));
+    }
+
+    void test_memoryArgumentOrderAndExactEightGiB()
+    {
+        QCOMPARE(Luna::memoryArguments(8192,512),QStringList({"-Xms512m","-Xmx8192m"}));
+        QCOMPARE(Luna::memoryArguments(8192,8192),QStringList({"-Xms8192m","-Xmx8192m"}));
     }
 };
 

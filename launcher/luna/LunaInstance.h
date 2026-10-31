@@ -28,6 +28,7 @@
 class InstanceTask;
 class InstanceList;
 class BaseInstance;
+class SettingsObject;
 
 namespace Luna {
 
@@ -121,5 +122,10 @@ InstanceTask* makeCreationTask(const Manifest& manifest);
  * mientras tanto, el jugador puede tener otras instancias al lado.
  */
 BaseInstance* findInstance(InstanceList* list);
+/** The managed pack has one RAM control: global settings, shared by Player/Staff. */
+bool isManagedInstanceName(const QString& name);
+bool followGlobalMemory(const QString& name, SettingsObject* settings);
+/** Used by the actual Java command builder as well as memory regression tests. */
+QStringList memoryArguments(int minimumMiB, int maximumMiB);
 
 }  // namespace Luna
