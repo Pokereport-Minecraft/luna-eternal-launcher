@@ -180,7 +180,7 @@ set(Launcher_LEGACY_FMLLIBS_BASE_URL "https://files.prismlauncher.org/fmllibs/" 
 
 ######## Set version numbers ########
 #
-# ⚠ LA VERSION EMPIEZA DE CERO, NO SE HEREDA LA DE FREESM.
+# âš  LA VERSION EMPIEZA DE CERO, NO SE HEREDA LA DE FREESM.
 #
 # Venia 2.2.2 con nombre en clave "Maple", que son SUYOS. Dos motivos para
 # cambiarlo, y el segundo no es cosmetico:
@@ -194,7 +194,7 @@ set(Launcher_LEGACY_FMLLIBS_BASE_URL "https://files.prismlauncher.org/fmllibs/" 
 #
 # 0.x a proposito: todavia no hay modo quiosco, ni perfiles, ni diagnostico,
 # ni traduccion. Decir 1.0 seria mentir sobre lo que hay.
-# ⚠⚠ ESTE NUMERO TIENE QUE COINCIDIR CON LA ETIQUETA QUE SE EMPUJA.
+# âš âš  ESTE NUMERO TIENE QUE COINCIDIR CON LA ETIQUETA QUE SE EMPUJA.
 #
 # La CI (`luna-release.yml`) NO deriva la version de la etiqueta: compila lo que
 # diga este fichero y cuelga el resultado de la release que la etiqueta nombra.
@@ -210,7 +210,7 @@ set(Launcher_LEGACY_FMLLIBS_BASE_URL "https://files.prismlauncher.org/fmllibs/" 
 # Subir de version = tocar esto Y empujar la etiqueta que le corresponde.
 set(Launcher_VERSION_MAJOR 0)
 set(Launcher_VERSION_MINOR 2)
-set(Launcher_VERSION_PATCH 6)
+set(Launcher_VERSION_PATCH 7)
 set(Launcher_VERSION_CODENAME "")
 
 set(Launcher_VERSION_NAME "${Launcher_VERSION_MAJOR}.${Launcher_VERSION_MINOR}.${Launcher_VERSION_PATCH}")
@@ -224,7 +224,7 @@ set(Launcher_BUILD_PLATFORM "unknown" CACHE STRING "A short string identifying t
 # El repositorio publico existe desde el 2026-08-19 (tarea GPL-001 cerrada), asi
 # que el actualizador vuelve a tener a donde mirar.
 #
-# ⚠ Estuvo VACIO a proposito mientras no existia: el actualizador se enciende
+# âš  Estuvo VACIO a proposito mientras no existia: el actualizador se enciende
 #   solo si esta variable tiene valor, y con una URL que da 404 al jugador le
 #   saltaba un dialogo de error antes incluso de ver la ventana.
 set(Launcher_UPDATER_GITHUB_REPO "https://github.com/Pokereport-Minecraft/luna-eternal-launcher" CACHE STRING "Base github URL for the updater.")
@@ -233,7 +233,7 @@ set(Launcher_UPDATER_GITHUB_REPO "https://github.com/Pokereport-Minecraft/luna-e
 set(Launcher_BUILD_ARTIFACT "" CACHE STRING "Artifact name to help the updater identify valid artifacts.")
 
 # The metadata server
-# ⚠⚠ ESTO SIGUE APUNTANDO A UN SERVIDOR DE OTROS, Y ES UNA DECISION PENDIENTE.
+# âš âš  ESTO SIGUE APUNTANDO A UN SERVIDOR DE OTROS, Y ES UNA DECISION PENDIENTE.
 #
 # De aqui salen los metadatos de Minecraft, Fabric y LWJGL: sin esta URL el
 # launcher no sabe que descargar, asi que CADA jugador nuestro depende de una

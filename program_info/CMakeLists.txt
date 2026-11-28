@@ -8,13 +8,13 @@ if(UNIX)
     endif()
 endif()
 
-# ⚠⚠ AQUI HAY DOS NOMBRES Y NO SON INTERCAMBIABLES. Se comprobo leyendo
+# âš âš  AQUI HAY DOS NOMBRES Y NO SON INTERCAMBIABLES. Se comprobo leyendo
 #    win_install.nsi.in y Application.cpp, no de memoria:
 #
 #    `Launcher_DisplayName` es TODO LO QUE EL JUGADOR VE
-#      titulo del instalador · acceso directo del menu Inicio · acceso directo
-#      del escritorio · "Agregar o quitar programas" · titulo de la ventana ·
-#      dialogo "Acerca de" · ProductName del .exe
+#      titulo del instalador Â· acceso directo del menu Inicio Â· acceso directo
+#      del escritorio Â· "Agregar o quitar programas" Â· titulo de la ventana Â·
+#      dialogo "Acerca de" Â· ProductName del .exe
 #
 #    `Launcher_CommonName` es LA IDENTIDAD, y cambiarlo CUESTA 450 MB POR
 #    PERSONA
@@ -29,7 +29,7 @@ endif()
 #    Lo unico que sigue diciendo "LunaEternal" son rutas y el nombre del .exe,
 #    que solo se ven yendo a buscarlas.
 set(Launcher_CommonName "LunaEternal")
-set(Launcher_DisplayName "PokeReport Network")
+set(Launcher_DisplayName "Pokereport - Network Lunar")
 set(Launcher_AppID "net.pokereport.LunaEternal")
 set(Launcher_Domain "pokereport.net")
 set(Launcher_Git "https://github.com/Pokereport-Minecraft/luna-eternal-launcher")
@@ -41,8 +41,8 @@ set(Launcher_Domain "${Launcher_Domain}" PARENT_SCOPE)
 set(Launcher_Git "${Launcher_Git}" PARENT_SCOPE)
 
 set(Launcher_SVGFileName "${Launcher_AppID}.svg")
-set(Launcher_Copyright "© 2026 PokeReport Network\\n© 2024-2026 Freesm Launcher Contributors\\n© 2022-2026 Prism Launcher Contributors\\n© 2021-2022 PolyMC Contributors\\n© 2012-2021 MultiMC Contributors")
-set(Launcher_Copyright_Mac "© 2026 PokeReport Network, © 2024-2026 Freesm Launcher Contributors, © 2022-2026 Prism Launcher Contributors, © 2021-2022 PolyMC Contributors and © 2012-2021 MultiMC Contributors" PARENT_SCOPE)
+set(Launcher_Copyright "Â© 2026 PokeReport Network\\nÂ© 2024-2026 Freesm Launcher Contributors\\nÂ© 2022-2026 Prism Launcher Contributors\\nÂ© 2021-2022 PolyMC Contributors\\nÂ© 2012-2021 MultiMC Contributors")
+set(Launcher_Copyright_Mac "Â© 2026 PokeReport Network, Â© 2024-2026 Freesm Launcher Contributors, Â© 2022-2026 Prism Launcher Contributors, Â© 2021-2022 PolyMC Contributors and Â© 2012-2021 MultiMC Contributors" PARENT_SCOPE)
 set(Launcher_Copyright "${Launcher_Copyright}" PARENT_SCOPE)
 set(Launcher_UserAgent "${Launcher_CommonName}/${Launcher_VERSION_NAME}" PARENT_SCOPE)
 set(Launcher_ConfigFile "${Launcher_APP_BINARY_NAME}.cfg" PARENT_SCOPE)
